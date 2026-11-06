@@ -16,5 +16,15 @@
         echo "Error: no se pudo conectar a la base de datos";
         exit();
     }
+
+    function consultarUsuario($pdo, $usuario){
+    $sql= ("SELECT nombre, clave, rol FROM usuarios WHERE nombre=:nom");
+    $stmt=$pdo -> prepare($sql);
+    $stmt->execute([
+        ':nom' => $usuario,
+    ]);
+    $resultado = $stmt->fetch(PDO::FETCH_ASSOC);
+    return $resultado;
+}
     
 ?>

@@ -4,44 +4,36 @@ include("conexion.php");
 
 $errormsg="";
 
-function consultarUsuario($pdo, $usuario){
-    $sql= ("SELECT nombre, clave, rol FROM usuarios WHERE nombre=:nom");
-    $stmt=$pdo -> prepare($sql);
-    $stmt->execute([
-        ':nom' => $usuario,
-    ]);
-    $resultado = $stmt->fetch(PDO::FETCH_ASSOC);
-    return $resultado;
-}
-
 if(isset($_POST['entrar'])){
     $usuarioIngresado= $_POST['nombre'];
     $claveIngresada = $_POST['pass'];
 
-    $resultado = consultarUsuario($pdo, $_SESSION['usuario']);
+    $resultado = consultarUsuario($pdo, $usuarioIngresado);
 
     if($resultado && password_verify($claveIngresada,$resultado['clave'])){
-        session_regenerate_id(true);
-        $_SESSION['usuario'] = $resultado['usuario'];
+        session_regenerate_id(true); // Este codigo indica que se le asignara un nuevo codigo de sesion al entrar al formulario y que el anterior cuando ingreso a la pagina sera borrado
+        $_SESSION['usuario'] = $resultado['nombre'];
         $_SESSION['rol'] =$resultado['rol'];
 
         if($resultado['rol'] == 0){
-            header();
-            exit();
+            echo "acceso correcto";
         }else{
-            header();
-            exit();
+            echo "acceso admin";
         }
     }else{
         $errormsg = "Accesos incorrectos";
     }
 }
 
-
+    if(isset($_POST['registro'])){
+            header("Location: registro.php");
+            exit();
+        
+    }
 
 ?>
 <body>
-    <h1>AGENDA DE CONTACTOS</h1>
+    <h2>AGENDA DE CONTACTOS</h2>
     <form method="post" action="index.php">
         USUARIO:
         <input type="text" name="nombre"><br><br>
