@@ -20,7 +20,7 @@ try {
 }
 
 function consultarUsuario($pdo, $usuario) {
-    $sql = "SELECT nombre, clave, rol FROM usuarios WHERE nombre = :nom";
+    $sql = "SELECT nombre, clave, rol,codigo FROM usuarios WHERE nombre = :nom";
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
@@ -29,3 +29,4 @@ function consultarUsuario($pdo, $usuario) {
 
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
+?>

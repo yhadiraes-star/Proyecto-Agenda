@@ -1,7 +1,8 @@
 <?php
-session_start();
+
 include("conexion.php");
 include("funciones.php");
+include("seguridad.php");
 
 if(!isset($_SESSION['max_lote']) || !isset($_SESSION['num_emojis'])){
     $sql="SELECT max_lote, num_emojis, max_contactos FROM configuracion WHERE id=1";
